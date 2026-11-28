@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEZВМЯТИН | Удаление вмятин без покраски в Стерлитамаке</title>
+    <meta name="description" content="Профессиональный PDR-ремонт вмятин без покраски в Стерлитамаке. Сохранение заводского ЛКП, рейтинг 5.0, ул. Николаева, 118.">
+    <style>
+        /* === Глобальные переменные и сброс === */
+        :root {
+            --bg-dark: #0b0d10;
+            --card-bg: #13171d;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --radius: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === Строгое правило для SVG-иконок === */
+        svg.icon {
+            width: 22px;
+            height: 22px;
+            max-width: 24px;
+            max-height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* === Утилиты === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .glass {
+            background: rgba(19, 23, 29, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 28px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* === Шапка сайта === */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(11, 13, 16, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-badge {
+            background: var(--accent);
+            color: #000;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* === Главный экран (Hero) === */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('images/hero.jpg') center right / cover no-repeat;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #0b0d10 35%, rgba(11,13,16,0.65) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* === Слайдер До/После === */
+        .comparison-section {
+            padding: 100px 0;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: ew-resize;
+            border: 1px solid var(--border-light);
+        }
+
+        .slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .slider-img-before {
+            clip-path: inset(0 50% 0 0);
+            z-index: 2;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: #ffffff;
+            z-index: 3;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .slider-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .slider-handle-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            color: #0b0d10;
+            display: flex;
+            gap: 4px;
+        }
+
+        .slider-label {
+            position: absolute;
+            top: 24px;
+            padding: 8px 16px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .label-before { left: 24px; }
+        .label-after { right: 24px; }
+
+        /* === Конфигуратор-калькулятор === */
+        .calculator-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(19, 23, 29, 0.5) 100%);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .car-diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .car-diagram {
+            width: 100%;
+            max-width: 320px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+
+        .car-part {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .car-part:hover {
+            fill: rgba(16, 185, 129, 0.3);
+        }
+
+        .car-part.active {
+            fill: var(--accent);
+            stroke: #34d399;
+            filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.5));
+        }
+
+        /* Компактные кнопки-чипсы под схемой */
+        .part-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .part-btn {
+            padding: 9px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .part-btn:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .part-btn.active {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--accent);
+            color: var(--text-primary);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .calc-options {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .option-group h4 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .option-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .option-card {
+            padding: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-card:hover, .option-card.active {
+            border-color: var(--accent);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .option-card.active::after {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .calc-result {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .result-row.total {
+            color: var(--text-primary);
+            font-size: 20px;
+            font-weight: 700;
+            border-top: 1px solid var(--border-light);
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* === Галерея === */
+        .gallery-section {
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(0deg, rgba(11,13,16,0.95) 0%, transparent 100%);
+        }
+
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .gallery-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* === FAQ === */
+        .faq-section {
+            padding: 100px 0;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.active {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        .faq-question {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 24px 24px 24px;
+        }
+
+        /* === Контакты и форма === */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, rgba(19, 23, 29, 0.5) 0%, var(--bg-dark) 100%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item svg {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-item span {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .form-card {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* === Подвал === */
+        .footer {
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* === Лайтбокс === */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 32px;
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* === Адаптивность === */
+        @media (max-width: 1024px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            .car-diagram {
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            .slider-container {
+                height: 300px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                BEZВМЯТИН
+                <span class="logo-badge">PDR</span>
+            </a>
+            <nav class="nav">
+                <a href="#comparison">Результат До/После</a>
+                <a href="#calculator">Схема оценки</a>
+                <a href="#gallery">Наши работы</a>
+                <a href="#faq">Частые вопросы</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+            <a href="#contact" class="btn btn-primary" style="padding: 12px 20px; font-size: 14px;">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                Оценить по фото
+            </a>
+            <button class="mobile-menu-btn" onclick="document.querySelector('.nav').classList.toggle('active')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        Награда Яндекс Карт · Хорошее место 2026
+                    </div>
+                    <h1>Восстановим идеальную геометрию кузова без покраски и шпаклёвки</h1>
+                    <p>Сохраняем заводское лакокрасочное покрытие, которое проходит любую проверку толщиномером. Профессиональный PDR-ремонт в Стерлитамаке.</p>
+                    <div class="hero-buttons">
+                        <a href="https://t.me/BEZVMIATIN_STR" target="_blank" class="btn btn-primary">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            Отправить фото вмятины в Telegram
+                        </a>
+                        <a href="#calculator" class="btn btn-secondary">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            Рассчитать на схеме авто
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card glass">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Сохранение заводского ЛКП</div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-value">от 1 часа</div>
+                            <div class="stat-label">Среднее время ремонта</div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-value">5.0</div>
+                            <div class="stat-label">Рейтинг в Стерлитамаке</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайдер До/После -->
+        <section class="comparison-section" id="comparison">
+            <div class="container">
+                <h2 class="section-title">Результат, который говорит сам за себя</h2>
+                <p class="section-subtitle">Перетащите шторку, чтобы увидеть разницу до и после PDR-ремонта.</p>
+
+                <div class="slider-container" id="sliderContainer">
+                    <img src="images/after1.jpg" alt="После ремонта" class="slider-img slider-img-after">
+                    <img src="images/before1.jpg" alt="До ремонта" class="slider-img slider-img-before" id="beforeImage">
+                    <div class="slider-handle" id="sliderHandle">
+                        <div class="slider-handle-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                    <span class="slider-label label-before">ДО ремонта</span>
+                    <span class="slider-label label-after">ПОСЛЕ PDR</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Конфигуратор-калькулятор -->
+        <section class="calculator-section" id="calculator">
+            <div class="container">
+                <h2 class="section-title">Рассчитайте стоимость ремонта</h2>
+                <p class="section-subtitle">Выберите поврежденную зону на схеме или кнопками ниже, укажите размер и тип металла.</p>
+
+                <div class="calculator-grid">
+                    <div class="car-diagram-container">
+                        <!-- Симметричная схема седана вид сверху (ось симметрии x=130) -->
+                        <svg class="car-diagram" viewBox="0 0 260 460" xmlns="http://www.w3.org/2000/svg" aria-label="Схема автомобиля вид сверху">
+                            <defs>
+                                <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1b2430"/>
+                                    <stop offset="100%" stop-color="#141b24"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Колёса (декор, за кузовом) -->
+                            <rect x="42" y="88" width="12" height="54" rx="5" fill="#171c23" stroke="rgba(255,255,255,0.06)"/>
+                            <rect x="206" y="88" width="12" height="54" rx="5" fill="#171c23" stroke="rgba(255,255,255,0.06)"/>
+                            <rect x="42" y="318" width="12" height="54" rx="5" fill="#171c23" stroke="rgba(255,255,255,0.06)"/>
+                            <rect x="206" y="318" width="12" height="54" rx="5" fill="#171c23" stroke="rgba(255,255,255,0.06)"/>
+
+                            <!-- Зеркала (декор) -->
+                            <rect x="34" y="150" width="16" height="11" rx="4" fill="#171c23" stroke="rgba(255,255,255,0.08)"/>
+                            <rect x="210" y="150" width="16" height="11" rx="4" fill="#171c23" stroke="rgba(255,255,255,0.08)"/>
+
+                            <!-- Кузов: ровный скругленный силуэт по центру -->
+                            <rect x="50" y="16" width="160" height="428" rx="46" fill="#0f1216" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+
+                            <!-- Капот -->
+                            <path class="car-part" data-part="hood" d="M76 116 L76 56 Q76 30 104 30 L156 30 Q184 30 184 56 L184 116 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Капот — от 8 000 ₽</title>
+                            </path>
+
+                            <!-- Передние крылья / арки -->
+                            <path class="car-part" data-part="fender" d="M58 116 L58 60 Q58 30 90 26 L98 26 Q70 32 70 58 L70 116 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крыло / Арка — от 6 000 ₽</title>
+                            </path>
+                            <path class="car-part" data-part="fender" d="M202 116 L202 60 Q202 30 170 26 L162 26 Q190 32 190 58 L190 116 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крыло / Арка — от 6 000 ₽</title>
+                            </path>
+
+                            <!-- Лобовое стекло (декор) -->
+                            <path d="M88 124 L172 124 L184 152 L76 152 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+                            <!-- Двери: передние и задние, левые и правые -->
+                            <rect class="car-part" data-part="door" x="58" y="158" width="18" height="70" rx="6" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Дверь — от 4 500 ₽</title>
+                            </rect>
+                            <rect class="car-part" data-part="door" x="58" y="234" width="18" height="70" rx="6" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Дверь — от 4 500 ₽</title>
+                            </rect>
+                            <rect class="car-part" data-part="door" x="184" y="158" width="18" height="70" rx="6" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Дверь — от 4 500 ₽</title>
+                            </rect>
+                            <rect class="car-part" data-part="door" x="184" y="234" width="18" height="70" rx="6" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Дверь — от 4 500 ₽</title>
+                            </rect>
+
+                            <!-- Крыша -->
+                            <rect class="car-part" data-part="roof" x="80" y="160" width="100" height="140" rx="12" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крыша (град / снег) — от 22 000 ₽</title>
+                            </rect>
+
+                            <!-- Заднее стекло (декор) -->
+                            <path d="M76 308 L184 308 L172 336 L88 336 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+                            <!-- Задние крылья / арки -->
+                            <path class="car-part" data-part="fender" d="M58 308 L58 400 Q58 430 90 434 L98 434 Q70 428 70 402 L70 308 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крыло / Арка — от 6 000 ₽</title>
+                            </path>
+                            <path class="car-part" data-part="fender" d="M202 308 L202 400 Q202 430 170 434 L162 434 Q190 428 190 402 L190 308 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крыло / Арка — от 6 000 ₽</title>
+                            </path>
+
+                            <!-- Крышка багажника -->
+                            <path class="car-part" data-part="trunk" d="M76 344 L76 404 Q76 430 104 430 L156 430 Q184 430 184 404 L184 344 Z" fill="#13171d" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                                <title>Крышка багажника — от 5 500 ₽</title>
+                            </path>
+                        </svg>
+
+                        <!-- Компактные чипсы быстрого выбора детали -->
+                        <div class="part-buttons">
+                            <button class="part-btn" data-part="hood" title="от 8 000 ₽">Капот</button>
+                            <button class="part-btn" data-part="roof" title="от 22 000 ₽">Крыша</button>
+                            <button class="part-btn" data-part="door" title="от 4 500 ₽">Дверь</button>
+                            <button class="part-btn" data-part="fender" title="от 6 000 ₽">Крыло</button>
+                            <button class="part-btn" data-part="trunk" title="от 5 500 ₽">Багажник</button>
+                        </div>
+                    </div>
+
+                    <div class="calc-options glass" style="padding: 24px;">
+                        <div class="option-group">
+                            <h4>Размер вмятины</h4>
+                            <div class="option-cards">
+                                <div class="option-card active" data-size="small" data-mult="1.0">
+                                    <span>До 3 см</span>
+                                    <span style="color: var(--text-secondary); font-size: 14px;">x1.0</span>
+                                </div>
+                                <div class="option-card" data-size="medium" data-mult="1.5">
+                                    <span>5 – 15 см</span>
+                                    <span style="color: var(--text-secondary); font-size: 14px;">x1.5</span>
+                                </div>
+                                <div class="option-card" data-size="large" data-mult="2.2">
+                                    <span>Более 15 см</span>
+                                    <span style="color: var(--text-secondary); font-size: 14px;">x2.2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <h4>Тип металла</h4>
+                            <div class="option-cards">
+                                <div class="option-card active" data-metal="steel" data-mult="1.0">
+                                    <span>Сталь</span>
+                                    <span style="color: var(--text-secondary); font-size: 14px;">x1.0</span>
+                                </div>
+                                <div class="option-card" data-metal="aluminum" data-mult="1.35">
+                                    <span>Алюминий</span>
+                                    <span style="color: var(--text-secondary); font-size: 14px;">x1.35</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-result glass">
+                        <h3 style="font-size: 20px; margin-bottom: 8px;">Итоговый расчет</h3>
+                        <div class="result-row">
+                            <span>Выбранная деталь:</span>
+                            <span id="res-part" style="color: var(--text-primary);">Дверь</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Базовая стоимость:</span>
+                            <span id="res-base">4 500 ₽</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Коэффициенты:</span>
+                            <span id="res-mult">x1.0</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Онлайн-скидка:</span>
+                            <span class="discount-badge">-10%</span>
+                        </div>
+                        <div class="result-row total">
+                            <span>К оплате:</span>
+                            <span id="res-total" style="color: var(--accent);">4 050 ₽</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="scrollToContact()" style="width: 100%; margin-top: 8px;">
+                            Зафиксировать цену и записаться
+                        </button>
+                        <p style="font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 8px;">
+                            Точная стоимость определяется после осмотра мастером
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Галерея -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <h2 class="section-title">Реальные кейсы из бокса на Николаева, 118</h2>
+                <p class="section-subtitle">Нажмите на изображение, чтобы рассмотреть результат в деталях.</p>
+                <div class="gallery-grid">
+                    <div class="gallery-card" onclick="openLightbox('images/work1.webp')">
+                        <img src="images/work1.webp" alt="BMW X5/X6 ремонт вмятин">
+                        <div class="gallery-overlay">
+                            <div class="gallery-title">BMW X5/X6</div>
+                            <div class="gallery-desc">Восстановление геометрии кузова без окраса у бокса BEZВМЯТИН</div>
+                        </div>
+                    </div>
+                    <div class="gallery-card" onclick="openLightbox('images/work2.webp')">
+                        <img src="images/work2.webp" alt="GAC GS8 ремонт капота">
+                        <div class="gallery-overlay">
+                            <div class="gallery-title">GAC GS8</div>
+                            <div class="gallery-desc">Выправление капота и крыльев под профессиональным PDR-светом</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <h2 class="section-title">Частые вопросы автовладельцев</h2>
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Останется ли заводская краска? Проверяет ли это толщиномер?</span>
+                            <svg class="icon faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="faq-answer">
+                            Да, технология PDR (Paintless Dent Repair) подразумевает выдавливание вмятины с обратной стороны без повреждения лакокрасочного покрытия. Заводская краска остается нетронутой, и любой толщиномер покажет заводские значения.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Есть ли риск появления трещин на краске во время ремонта?</span>
+                            <svg class="icon faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="faq-answer">
+                            При грамотном подходе риск исключен. Мастер Александр использует профессиональные инструменты и PDR-лампы, которые позволяют контролировать процесс выдавливания металла с точностью до миллиметра, не перенапрягая ЛКП.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Можно ли выправить вмятину на алюминиевой детали?</span>
+                            <svg class="icon faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="faq-answer">
+                            Да, мы работаем с алюминием. Однако этот металл менее эластичен, чем сталь, поэтому процесс требует большей осторожности и специализированного инструмента. Стоимость ремонта алюминия выше (коэффициент x1.35).
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Как быстро можно получить оценку стоимости по фото?</span>
+                            <svg class="icon faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="faq-answer">
+                            Обычно в течение 10–15 минут в рабочее время. Просто отправьте четкое фото вмятины при хорошем освещении в наш Telegram или WhatsApp, и мастер Александр назовет точную вилку цен и время работы.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты и форма -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2 class="section-title">Узнайте точную цену за 10 минут по фото</h2>
+                        <p class="section-subtitle">Свяжитесь с нами удобным способом или оставьте заявку, и мы перезвоним.</p>
+
+                        <div class="social-buttons">
+                            <a href="https://t.me/BEZVMIATIN_STR" target="_blank" class="btn btn-primary">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                Telegram
+                            </a>
+                            <a href="https://wa.me/79965796080" target="_blank" class="btn btn-secondary">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                WhatsApp
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 48px;">
+                            <div class="contact-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <div>
+                                    <strong>Адрес</strong>
+                                    <span>г. Стерлитамак, ул. Николаева, 118</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <div>
+                                    <strong>Телефон</strong>
+                                    <span>+7 (996) 579-60-80 (мастер Александр)</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                <div>
+                                    <strong>Режим работы</strong>
+                                    <span>Вт–Сб с 10:00 до 19:00<br>Вс, Пн — по предварительной записи</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card glass">
+                        <h3 style="margin-bottom: 24px; font-size: 22px;">Записаться на ремонт</h3>
+                        <form id="contactForm" onsubmit="submitForm(event)">
+                            <div class="form-group">
+                                <label>Ваше имя</label>
+                                <input type="text" class="form-input" name="name" required placeholder="Иван">
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон</label>
+                                <input type="tel" class="form-input" name="phone" required placeholder="+7 (___) ___-__-__">
+                            </div>
+                            <div class="form-group">
+                                <label>Комментарий (марка авто, описание вмятины)</label>
+                                <textarea class="form-input" name="message" placeholder="Например: Kia Rio, вмятина на задней двери, около 5 см"></textarea>
+                            </div>
+                            <input type="hidden" name="selected_part" id="formPart" value="Дверь">
+                            <input type="hidden" name="estimated_price" id="formPrice" value="4 050 ₽">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Отправить заявку
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 BEZВМЯТИН. Удаление вмятин без покраски по технологии PDR в Стерлитамаке.</p>
+            <p style="margin-top: 8px; opacity: 0.6;">г. Стерлитамак, ул. Николаева, 118 | +7 (996) 579-60-80</p>
+        </div>
+    </footer>
+
+    <!-- Лайтбокс для галереи -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close">&times;</button>
+        <img id="lightbox-img" src="" alt="Увеличенное изображение">
+    </div>
+
+    <script>
+        // === Конфигурация Telegram (демо-режим) ===
+        const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN';
+        const TG_CHAT_ID = 'YOUR_CHAT_ID';
+
+        // === Управление шапкой при скролле ===
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // === Слайдер До/После ===
+        const sliderContainer = document.getElementById('sliderContainer');
+        const beforeImage = document.getElementById('beforeImage');
+        const sliderHandle = document.getElementById('sliderHandle');
+        let isDragging = false;
+
+        function updateSlider(x) {
+            const rect = sliderContainer.getBoundingClientRect();
+            let pos = ((x - rect.left) / rect.width) * 100;
+            pos = Math.max(0, Math.min(100, pos));
+
+            beforeImage.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+            sliderHandle.style.left = `${pos}%`;
+        }
+
+        sliderContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            updateSlider(e.clientX);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.clientX);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Поддержка touch-событий для мобильных
+        sliderContainer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            updateSlider(e.touches[0].clientX);
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.touches[0].clientX);
+        });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // === Конфигуратор-калькулятор ===
+        const prices = {
+            door: 4500,
+            fender: 6000,
+            hood: 8000,
+            roof: 22000,
+            trunk: 5500
+        };
+
+        const partNames = {
+            door: 'Дверь',
+            fender: 'Крыло / Арка',
+            hood: 'Капот',
+            roof: 'Крыша',
+            trunk: 'Крышка багажника'
+        };
+
+        let currentState = {
+            part: 'door',
+            sizeMult: 1.0,
+            metalMult: 1.0
+        };
+
+        function updateCalculator() {
+            const base = prices[currentState.part];
+            const total = Math.round(base * currentState.sizeMult * currentState.metalMult * 0.9);
+
+            document.getElementById('res-part').textContent = partNames[currentState.part];
+            document.getElementById('res-base').textContent = base.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('res-mult').textContent = `x${currentState.sizeMult} / x${currentState.metalMult}`;
+            document.getElementById('res-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+            document.getElementById('formPart').value = partNames[currentState.part];
+            document.getElementById('formPrice').value = total.toLocaleString('ru-RU') + ' ₽';
+
+            // Подсветка всех зон выбранной детали на схеме (обе стороны симметрично)
+            document.querySelectorAll('.car-part').forEach(el => {
+                el.classList.toggle('active', el.dataset.part === currentState.part);
+            });
+            // Подсветка активного чипса
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.part === currentState.part);
+            });
+        }
+
+        // Клик по зонам SVG-схемы
+        document.querySelectorAll('.car-part').forEach(part => {
+            part.addEventListener('click', () => {
+                currentState.part = part.dataset.part;
+                updateCalculator();
+            });
+        });
+
+        // Клик по чипсам быстрого выбора
+        document.querySelectorAll('.part-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentState.part = btn.dataset.part;
+                updateCalculator();
+            });
+        });
+
+        // Клик по опциям размера
+        document.querySelectorAll('[data-size]').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('[data-size]').forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                currentState.sizeMult = parseFloat(opt.dataset.mult);
+                updateCalculator();
+            });
+        });
+
+        // Клик по опциям металла
+        document.querySelectorAll('[data-metal]').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('[data-metal]').forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                currentState.metalMult = parseFloat(opt.dataset.mult);
+                updateCalculator();
+            });
+        });
+
+        // Инициализация калькулятора
+        updateCalculator();
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // === FAQ Аккордеон ===
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+
+            // Закрыть все
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+
+            // Открыть текущий, если он был закрыт
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // === Лайтбокс ===
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // === Отправка формы ===
+        function submitForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            const text = `🔧 *Новая заявка с сайта BEZВМЯТИН*%0A%0A` +
+                         `👤 *Имя:* ${formData.get('name')}%0A` +
+                         `📱 *Телефон:* ${formData.get('phone')}%0A` +
+                         `🚗 *Деталь:* ${formData.get('selected_part')}%0A` +
+                         `💰 *Оценка:* ${formData.get('estimated_price')}%0A` +
+                         `💬 *Комментарий:* ${formData.get('message') || 'Нет'}`;
+
+            // Демо-уведомление (в реальном проекте раскомментировать fetch)
+            /*
+            fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TG_CHAT_ID,
+                    text: text,
+                    parse_mode: 'Markdown'
+                })
+            }).then(response => {
+                if(response.ok) alert('Заявка успешно отправлена! Мастер Александр свяжется с вами в ближайшее время.');
+                else throw new Error('Ошибка отправки');
+            }).catch(err => {
+                alert('Демо-режим: Заявка принята! (Для реальной отправки настройте TG_BOT_TOKEN)');
+            });
+            */
+
+            // Демо-уведомление для текущего файла
+            alert('✅ Заявка успешно отправлена!\n\nМастер Александр свяжется с вами в ближайшее время для уточнения деталей.');
+            form.reset();
+        }
+
+        // Закрытие лайтбокса по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
