@@ -15,7 +15,7 @@
   "image": "images/hero.jpg",
   "telephone": "+79965796080",
   "address": { "@type": "PostalAddress", "addressLocality": "Стерлитамак", "streetAddress": "ул. Николаева, 118", "addressCountry": "RU" },
-  "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "19:00" } ],
+  "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "19:00" } ],
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "55" },
   "sameAs": ["https://vk.com/public217559722", "https://wa.me/79965796080"]
 }
@@ -110,8 +110,11 @@ svg.icon { width: 20px; height: 20px; max-width: 24px; max-height: 24px; flex-sh
 }
 .site-header.scrolled{ background: rgba(11,13,16,.9); border-bottom-color: var(--line); }
 .header-inner{ height:var(--header-h); display:flex; align-items:center; gap:18px; }
-.logo{ display:inline-flex; align-items:center; font-size:21px; font-weight:900; letter-spacing:.02em; white-space:nowrap; }
-.logo b{ color: var(--accent-light); font-weight:900; }
+.logo{ display:inline-flex; align-items:center; white-space:nowrap; }
+.logo-main{ display:flex; flex-direction:column; line-height:1.05; }
+.logo-word{ font-size:21px; font-weight:400; letter-spacing:.02em; color:var(--text); }
+.logo-word b{ color: var(--accent-light); font-weight:800; }
+.logo-sub{ margin-top:3px; font-size:8.5px; font-weight:600; letter-spacing:.26em; color:var(--muted); }
 .pdr-badge{
   margin-left:9px; padding:3px 8px; border-radius:7px;
   background: var(--grad); color:#03170f;
@@ -337,7 +340,6 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 .calc-lines{ display:grid; gap:9px; margin-top:18px; }
 .calc-line{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; color:var(--muted); }
 .calc-line b{ color:var(--text); font-weight:600; text-align:right; }
-.calc-line b.discount-on{ color: var(--accent-light); }
 .calc-total-wrap{ margin-top:auto; padding-top:20px; }
 .calc-total-label{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
 .calc-total{
@@ -358,6 +360,15 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 .calc-footnote .icon{ color: var(--accent-light); margin-top:1px; }
 .calc-footnote a{ color: var(--accent-light); font-weight:700; }
 .calc-footnote a:hover{ text-decoration:underline; }
+/* Новые параметры калькулятора и широкая карточка итога */
+.opt-name{ min-width:0; }
+.opt-hint{ display:block; margin-top:2px; font-size:11.5px; font-weight:500; line-height:1.35; color:var(--muted); }
+.switch-hint{ display:block; margin-top:2px; font-size:11px; font-weight:500; color:var(--muted-2); }
+.calc-side-note{ margin-top:auto; padding-top:16px; font-size:12px; color:var(--muted-2); }
+.calc-summary{ margin-top:20px; display:grid; grid-template-columns: 1.35fr 1fr; gap:32px; align-items:stretch; }
+.calc-summary-right{ display:flex; flex-direction:column; justify-content:center; }
+.calc-lines-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); column-gap:24px; }
+.calc-line b.muted{ color:var(--muted-2); font-weight:500; }
 
 /* ---------- Галерея работ ---------- */
 .works-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:20px; }
@@ -539,6 +550,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 }
 @media (max-width: 980px){
   .faq-grid, .contacts-grid{ grid-template-columns: 1fr; }
+  .calc-lines-grid{ grid-template-columns: 1fr; }
 }
 @media (max-width: 960px){
   .hero-grid{ grid-template-columns: 1fr; gap:34px; }
@@ -553,6 +565,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
   .section{ padding:64px 0; }
 }
 @media (max-width: 768px){
+  .calc-summary{ grid-template-columns: 1fr; gap:22px; }
   .ba-slider{ height: 300px; }
   .works-grid{ grid-template-columns: 1fr; }
   .footer-grid{ grid-template-columns: 1fr; gap:26px; }
@@ -599,15 +612,15 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
     <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6.5h6M8.8 11h.4M12 11h.4M15.2 11h.4M8.8 14.5h.4M12 14.5h.4M15.2 14.5h.4M8.8 18h.4M12 18h.4M15.2 18h.4"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
-    <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
     <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></symbol>
   </defs>
 </svg>
 
 <!-- ================= ШАПКА ================= -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a href="#top" class="logo" id="top" aria-label="BEZВМЯТИН — на главную"><b>BEZ</b>ВМЯТИН<span class="pdr-badge">PDR</span></a>
+    <a href="#top" class="logo" id="top" aria-label="BEZВМЯТИН — на главную"><span class="logo-main"><span class="logo-word"><b>BEZ</b>ВМЯТИН</span><span class="logo-sub">PAINTLESS DENT REPAIR</span></span><span class="pdr-badge">PDR</span></a>
     <nav class="main-nav" aria-label="Основная навигация">
       <a href="#compare">Результат До/После</a>
       <a href="#calculator">Схема оценки</a>
@@ -617,7 +630,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm" href="https://wa.me/79965796080" target="_blank" rel="noopener"
-         data-wa-text="Здравствуйте! Хочу оценить вмятину по фото — подскажите стоимость и ближайшее время.">
+         data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
         <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Оценить по фото
       </a>
       <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
@@ -633,7 +646,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
     <a href="#faq">Вопросы</a>
     <a href="#contacts">Контакты</a>
     <a class="btn btn-primary" href="https://wa.me/79965796080" target="_blank" rel="noopener"
-       data-wa-text="Здравствуйте! Хочу оценить вмятину по фото — подскажите стоимость и ближайшее время.">
+       data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
       <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Оценить по фото
     </a>
     <a href="tel:+79965796080" style="text-align:center; font-weight:800; color:#34d399;">+7 (996) 579-60-80</a>
@@ -653,7 +666,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
       <p class="hero-sub">Технология PDR деликатно возвращает металл в заводскую форму. Сохраняем родное ЛКП — толщиномер показывает заводские значения, без перекраса и потери стоимости автомобиля.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://wa.me/79965796080" target="_blank" rel="noopener"
-           data-wa-text="Здравствуйте! Отправляю фото вмятины на оценку. Подскажите стоимость и время ремонта.">
+           data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
           <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Отправить фото в WhatsApp
         </a>
         <a class="btn btn-ghost" href="#calculator">
@@ -729,7 +742,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
     <div class="section-head reveal">
       <div class="eyebrow">02 · Онлайн-оценка</div>
       <h2>Соберите предварительный расчёт за 30 секунд</h2>
-      <p class="section-lead">Кликните по детали на схеме или выберите чипс, укажите размер вмятины и металл — итог мгновенно подставится в форму заявки внизу страницы.</p>
+      <p class="section-lead">Кликните по детали на схеме или выберите чипс, задайте параметры повреждения и опции — итог мгновенно подставится в форму заявки внизу страницы.</p>
     </div>
     <div class="calc-grid">
 
@@ -791,10 +804,10 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
         </div>
       </div>
 
-      <!-- Карточка 2: размер и металл -->
+      <!-- Карточка 2: размер, сложность и материал детали -->
       <div class="calc-card glass reveal" data-delay="100">
         <div class="calc-step">Шаг 2 · Характер повреждения</div>
-        <h3 class="calc-title">Размер и металл</h3>
+        <h3 class="calc-title">Размер и сложность</h3>
         <div class="calc-group">
           <div class="calc-group-label">Размер вмятины</div>
           <div class="opts" role="group" aria-label="Размер вмятины">
@@ -804,45 +817,88 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
           </div>
         </div>
         <div class="calc-group">
-          <div class="calc-group-label">Тип металла</div>
-          <div class="opts" role="group" aria-label="Тип металла">
+          <div class="calc-group-label">Сложность выполнения</div>
+          <div class="opts" role="group" aria-label="Сложность выполнения">
+            <button class="opt active" type="button" data-complexity="easy" aria-pressed="true"><span>Лёгкая (плавная вмятина)</span><span class="opt-k">×1.0</span></button>
+            <button class="opt" type="button" data-complexity="medium" aria-pressed="false"><span>Средняя (стандартная вмятина)</span><span class="opt-k">×1.4</span></button>
+            <button class="opt" type="button" data-complexity="hard" aria-pressed="false"><span>Высокая (острая/с заломом)</span><span class="opt-k">×2.0</span></button>
+          </div>
+        </div>
+        <div class="calc-group">
+          <div class="calc-group-label">Материал детали</div>
+          <div class="opts" role="group" aria-label="Материал детали">
             <button class="opt active" type="button" data-metal="steel" aria-pressed="true"><span>Сталь</span><span class="opt-k">×1.0</span></button>
-            <button class="opt" type="button" data-metal="alu" aria-pressed="false"><span>Алюминий</span><span class="opt-k">×1.35</span></button>
+            <button class="opt" type="button" data-metal="alu" aria-pressed="false"><span>Алюминий</span><span class="opt-k">×1.5</span></button>
           </div>
         </div>
       </div>
 
-      <!-- Карточка 3: итог -->
+      <!-- Карточка 3: класс автомобиля и блок «Дополнительно» -->
       <div class="calc-card glass reveal" data-delay="200">
-        <div class="calc-step">Шаг 3 · Итог</div>
-        <h3 class="calc-title">Ваш расчёт</h3>
+        <div class="calc-step">Шаг 3 · Дополнительно</div>
+        <h3 class="calc-title">Класс и опции</h3>
+        <div class="calc-group">
+          <div class="calc-group-label">Класс автомобиля</div>
+          <div class="opts" role="group" aria-label="Класс автомобиля">
+            <button class="opt active" type="button" data-class="standard" aria-pressed="true"><span>Стандарт</span><span class="opt-k">×1.0</span></button>
+            <button class="opt" type="button" data-class="premium" aria-pressed="false"><span>Премиум / Новый</span><span class="opt-k">×1.5</span></button>
+          </div>
+        </div>
+        <div class="calc-group">
+          <div class="calc-group-label">Материал ЛКП</div>
+          <div class="opts" role="group" aria-label="Материал ЛКП">
+            <button class="opt active" type="button" data-paint="gloss" aria-pressed="true"><span class="opt-name">Глянец<span class="opt-hint">Стандартное глянцевое ЛКП</span></span><span class="opt-k">×1.0</span></button>
+            <button class="opt" type="button" data-paint="matte" aria-pressed="false"><span class="opt-name">Матовая краска<span class="opt-hint">Матовая краска требует особой техники</span></span><span class="opt-k">×1.2</span></button>
+            <button class="opt" type="button" data-paint="film" aria-pressed="false"><span class="opt-name">Работа по плёнке<span class="opt-hint">Виниловая плёнка или оклейка</span></span><span class="opt-k">×1.2</span></button>
+          </div>
+        </div>
+        <div class="calc-group">
+          <div class="calc-group-label">Шумоизоляция</div>
+          <div class="opts" role="group" aria-label="Шумоизоляция">
+            <button class="opt active" type="button" data-sound="none" aria-pressed="true"><span>Без шумоизоляции</span><span class="opt-k">+0&nbsp;₽</span></button>
+            <button class="opt" type="button" data-sound="extra" aria-pressed="false"><span>Доп. шумоизоляция</span><span class="opt-k">+2&nbsp;000&nbsp;₽</span></button>
+          </div>
+        </div>
         <label class="switch-row">
-          <span class="switch-label"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>Скидка 10% за онлайн-запись</span>
+          <span class="switch-label"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg><span>Арматурные работы<span class="switch-hint">Снятие / установка обшивки · +1&nbsp;500&nbsp;₽</span></span></span>
           <span class="switch">
-            <input type="checkbox" id="discountToggle" checked>
+            <input type="checkbox" id="armatureToggle">
             <span class="switch-track" aria-hidden="true"></span>
           </span>
         </label>
-        <div class="calc-lines">
+        <p class="calc-side-note">Фиксированные надбавки прибавляются к итоговой сумме расчёта.</p>
+      </div>
+    </div>
+
+    <!-- Широкая карточка итога: расшифровка расчёта, сумма и запись -->
+    <div class="calc-card calc-summary glass reveal">
+      <div class="calc-summary-left">
+        <div class="calc-step">Шаг 4 · Итог</div>
+        <h3 class="calc-title">Ваш расчёт</h3>
+        <div class="calc-lines calc-lines-grid">
           <div class="calc-line"><span>Деталь</span><b id="linePart">Дверь</b></div>
           <div class="calc-line"><span>Размер</span><b id="lineSize">До 3 см · ×1.0</b></div>
-          <div class="calc-line"><span>Металл</span><b id="lineMetal">Сталь · ×1.0</b></div>
-          <div class="calc-line"><span>Онлайн-скидка</span><b id="lineDiscount" class="discount-on">−10% применена</b></div>
+          <div class="calc-line"><span>Сложность</span><b id="lineComplexity">Лёгкая · ×1.0</b></div>
+          <div class="calc-line"><span>Материал</span><b id="lineMetal">Сталь · ×1.0</b></div>
+          <div class="calc-line"><span>Класс авто</span><b id="lineClass">Стандарт · ×1.0</b></div>
+          <div class="calc-line"><span>ЛКП</span><b id="linePaint">Глянец · ×1.0</b></div>
+          <div class="calc-line"><span>Шумоизоляция</span><b id="lineSound" class="muted">нет</b></div>
+          <div class="calc-line"><span>Арматурные</span><b id="lineArmature" class="muted">нет</b></div>
         </div>
-        <div class="calc-total-wrap">
-          <div class="calc-total-label">Предварительная стоимость</div>
-          <div class="calc-total" id="totalValue">4&nbsp;050&nbsp;₽</div>
-          <p class="calc-note">Точную цену мастер подтвердит по фото — она не изменится после начала работ.</p>
-          <button class="btn btn-primary calc-submit" id="lockPriceBtn" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg>Зафиксировать цену и записаться
-          </button>
-          <div class="calc-safe">Без предоплаты · Ответим в рабочее время</div>
-        </div>
+      </div>
+      <div class="calc-summary-right">
+        <div class="calc-total-label">Предварительная стоимость</div>
+        <div class="calc-total" id="totalValue">4&nbsp;500&nbsp;₽</div>
+        <p class="calc-note">Точную цену мастер назовёт после осмотра вживую — она не изменится после начала работ.</p>
+        <button class="btn btn-primary calc-submit" id="lockPriceBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg>Зафиксировать цену и записаться
+        </button>
+        <div class="calc-safe">Без предоплаты · Ответим в рабочее время</div>
       </div>
     </div>
     <div class="calc-footnote reveal">
       <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
-      <span>Расчёт предварительный: глубина заломов и доступ к детали влияют на цену. <a href="https://wa.me/79965796080" target="_blank" rel="noopener" data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото для точной оценки.">Отправьте фото в WhatsApp</a> — мастер Александр назовёт точную сумму и время.</span>
+      <span>Расчёт предварительный: глубина заломов и доступ к детали влияют на цену. <a href="https://wa.me/79965796080" target="_blank" rel="noopener" data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">Отправьте фото в WhatsApp</a> — мастер Александр назначит время для осмотра.</span>
     </div>
   </div>
 </section>
@@ -911,7 +967,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
             <svg class="icon faq-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
           <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2">
-            <div class="faq-a-inner">Небольшая вмятина — от 1 часа, чаще всего делаем в день обращения. Цена зависит от детали, размера и глубины заломов, металла (сталь или алюминий) и доступа к обратной стороне панели. Точную стоимость мастер Александр называет по фото в WhatsApp — и она не меняется после начала работ.</div>
+            <div class="faq-a-inner">Небольшая вмятина — от 1 часа, чаще всего делаем в день обращения. Цена зависит от детали, размера и глубины заломов, металла (сталь или алюминий) и доступа к обратной стороне панели. Точную стоимость мастер Александр называет после осмотра вживую — и она не меняется после начала работ.</div>
           </div>
         </div>
         <div class="faq-item glass">
@@ -920,16 +976,16 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
             <svg class="icon faq-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
           <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3">
-            <div class="faq-a-inner">Да. Крыша после града — от 22&nbsp;000&nbsp;₽, с алюминием работаем регулярно (BMW, Audi, Land Rover и другие). Сложные случаи сначала оцениваем по фото или на осмотре в боксе на Николаева, 118 — так вы заранее знаете объём, срок и цену.</div>
+            <div class="faq-a-inner">Да. Крыша после града — от 22&nbsp;000&nbsp;₽, с алюминием работаем регулярно (BMW, Audi, Land Rover и другие). Сложные случаи оцениваем исключительно на осмотре в боксе на Николаева, 118 — так вы заранее знаете объём, срок и цену.</div>
           </div>
         </div>
         <div class="faq-item glass">
           <button class="faq-q" type="button" id="faqQ4" aria-expanded="false" aria-controls="faqA4">
-            <span>Как записаться, если мне удобно в воскресенье или понедельник?</span>
+            <span>Как записаться, если мне удобно в выходной день?</span>
             <svg class="icon faq-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
           <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4">
-            <div class="faq-a-inner">Вт–Сб мы работаем с 10:00 до 19:00. Вс и Пн — по предварительной записи: напишите в WhatsApp или позвоните +7 (996) 579-60-80, подберём удобное время. За онлайн-запись через сайт действует скидка 10% — она уже учтена в калькуляторе.</div>
+            <div class="faq-a-inner">С понедельника по пятницу мы работаем в обычном режиме, выходные — по предварительной записи: напишите в WhatsApp или позвоните +7 (996) 579-60-80, подберём удобное время.</div>
           </div>
         </div>
       </div>
@@ -1010,8 +1066,8 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
             <div class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
             <div>
               <div class="contact-label">Режим работы</div>
-              <div class="contact-value">Вт–Сб: 10:00–19:00</div>
-              <div class="contact-sub">Вс, Пн — по предварительной записи</div>
+              <div class="contact-value">С понедельника по пятницу</div>
+              <div class="contact-sub">Выходные — по предварительной записи</div>
             </div>
           </div>
           <div class="contact-row">
@@ -1019,7 +1075,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
             <div>
               <div class="contact-label">Телефон</div>
               <div class="contact-value"><a href="tel:+79965796080">+7 (996) 579-60-80</a></div>
-              <div class="contact-sub">Мастер Александр — оценит ремонт по фото</div>
+              <div class="contact-sub">Мастер Александр</div>
             </div>
           </div>
           <div class="contact-row">
@@ -1033,7 +1089,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
         </div>
         <div class="contact-actions">
           <a class="btn btn-primary btn-block" href="https://wa.me/79965796080" target="_blank" rel="noopener"
-             data-wa-text="Здравствуйте! Пишу с сайта BEZВМЯТИН. Хочу записаться на удаление вмятины.">
+             data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp
           </a>
           <a class="btn btn-ghost btn-block" href="https://vk.com/public217559722" target="_blank" rel="noopener">
@@ -1087,10 +1143,11 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#top" class="logo"><b>BEZ</b>ВМЯТИН<span class="pdr-badge">PDR</span></a>
+        <a href="#top" class="logo"><span class="logo-main"><span class="logo-word"><b>BEZ</b>ВМЯТИН</span><span class="logo-sub">PAINTLESS DENT REPAIR</span></span><span class="pdr-badge">PDR</span></a>
         <p class="footer-tag">Удаление вмятин без покраски в Стерлитамаке. Сохраняем заводское ЛКП — геометрия кузова как с конвейера.</p>
         <div class="social-row">
-          <a class="social-btn" href="https://wa.me/79965796080" target="_blank" rel="noopener" aria-label="WhatsApp студии">
+          <a class="social-btn" href="https://wa.me/79965796080" target="_blank" rel="noopener" aria-label="WhatsApp студии"
+             data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
           </a>
           <a class="social-btn" href="https://vk.com/public217559722" target="_blank" rel="noopener" aria-label="Группа ВКонтакте">
@@ -1116,7 +1173,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
         <nav class="footer-nav">
           <a href="tel:+79965796080">+7 (996) 579-60-80 · Александр</a>
           <a href="#contacts">г. Стерлитамак, ул. Николаева, 118</a>
-          <a href="#contacts">Вт–Сб 10:00–19:00 · Вс, Пн по записи</a>
+          <a href="#contacts">С понедельника по пятницу, выходные — по предварительной записи</a>
         </nav>
       </div>
     </div>
@@ -1129,7 +1186,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 
 <!-- Плавающая кнопка WhatsApp -->
 <a class="float-wa" href="https://wa.me/79965796080" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"
-   data-wa-text="Здравствуйте! Хочу оценить вмятину по фото — подскажите стоимость и ближайшее время.">
+   data-wa-text="Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?">
   <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
@@ -1171,10 +1228,31 @@ var SIZES = {
   l: { label: 'Более 15 см', k: 2.2, kl: '2.2' }
 };
 var METALS = {
-  steel: { label: 'Сталь',    k: 1.0,  kl: '1.0'  },
-  alu:   { label: 'Алюминий', k: 1.35, kl: '1.35' }
+  steel: { label: 'Сталь',    k: 1.0, kl: '1.0' },
+  alu:   { label: 'Алюминий', k: 1.5, kl: '1.5' }
 };
-var state = { part: 'door', size: 's', metal: 'steel', discount: true };
+var COMPLEXITY = {
+  easy:   { label: 'Лёгкая (плавная вмятина)',      short: 'Лёгкая',  k: 1.0, kl: '1.0' },
+  medium: { label: 'Средняя (стандартная вмятина)', short: 'Средняя', k: 1.4, kl: '1.4' },
+  hard:   { label: 'Высокая (острая/с заломом)',    short: 'Высокая', k: 2.0, kl: '2.0' }
+};
+var CARCLASS = {
+  standard: { label: 'Стандарт',        k: 1.0, kl: '1.0' },
+  premium:  { label: 'Премиум / Новый', k: 1.5, kl: '1.5' }
+};
+var PAINT = {
+  gloss: { label: 'Глянец',           k: 1.0, kl: '1.0' },
+  matte: { label: 'Матовая краска',   k: 1.2, kl: '1.2' },
+  film:  { label: 'Работа по плёнке', k: 1.2, kl: '1.2' }
+};
+var SOUND = {
+  none:  { label: 'Без шумоизоляции', add: 0 },
+  extra: { label: 'Доп. шумоизоляция', add: 2000 }
+};
+/* Арматурные работы — фиксированная надбавка; сумму можно поменять здесь */
+var ARM_PRICE = 1500;
+var WA_GREETING = 'Здравствуйте! Сделал расчёт на сайте. Отправляю фото. Когда могу подъехать для точной оценки?';
+var state = { part: 'door', size: 's', complexity: 'easy', metal: 'steel', carClass: 'standard', paint: 'gloss', sound: 'none', armature: false };
 var currentMessage = '';
 
 /* Общие элементы */
@@ -1185,17 +1263,23 @@ var toastTimer = null;
 
 function fmt(n){ return new Intl.NumberFormat('ru-RU').format(n) + ' ₽'; }
 function calcTotal(){
-  var raw = PARTS[state.part].base * SIZES[state.size].k * METALS[state.metal].k;
-  if (state.discount) raw *= 0.9;
-  return Math.round(raw);
+  var core = PARTS[state.part].base * SIZES[state.size].k * COMPLEXITY[state.complexity].k
+           * METALS[state.metal].k * CARCLASS[state.carClass].k * PAINT[state.paint].k;
+  /* фиксированные надбавки прибавляются строго к итоговой сумме */
+  return Math.round(core) + SOUND[state.sound].add + (state.armature ? ARM_PRICE : 0);
 }
 function calcCommentText(){
-  var p = PARTS[state.part], s = SIZES[state.size], m = METALS[state.metal];
+  var p = PARTS[state.part], s = SIZES[state.size], cx = COMPLEXITY[state.complexity];
+  var m = METALS[state.metal], cl = CARCLASS[state.carClass], pa = PAINT[state.paint];
   return 'Расчёт с сайта BEZВМЯТИН:\n'
     + '• Деталь: ' + p.label + ' (от ' + fmt(p.base) + ')\n'
     + '• Размер вмятины: ' + s.label + ' (×' + s.kl + ')\n'
-    + '• Металл: ' + m.label + ' (×' + m.kl + ')\n'
-    + '• Скидка 10% за онлайн-запись: ' + (state.discount ? 'да' : 'нет') + '\n'
+    + '• Сложность: ' + cx.label + ' (×' + cx.kl + ')\n'
+    + '• Материал детали: ' + m.label + ' (×' + m.kl + ')\n'
+    + '• Класс автомобиля: ' + cl.label + ' (×' + cl.kl + ')\n'
+    + '• ЛКП: ' + pa.label + ' (×' + pa.kl + ')\n'
+    + '• Шумоизоляция: ' + SOUND[state.sound].label + (SOUND[state.sound].add ? ' (+' + fmt(SOUND[state.sound].add) + ')' : ' (+0 ₽)') + '\n'
+    + '• Арматурные работы: ' + (state.armature ? 'да (+' + fmt(ARM_PRICE) + ')' : 'нет') + '\n'
     + '• Итого: ' + fmt(calcTotal());
 }
 function hideSuccess(){ if (successBox) successBox.style.display = 'none'; }
@@ -1366,11 +1450,27 @@ function initSlider(){
 /* ---------- Модуль: калькулятор ---------- */
 function initCalc(){
   var totalEl = document.getElementById('totalValue');
-  var linePart = document.getElementById('linePart');
-  var lineSize = document.getElementById('lineSize');
-  var lineMetal = document.getElementById('lineMetal');
-  var lineDiscount = document.getElementById('lineDiscount');
-  var toggle = document.getElementById('discountToggle');
+  var lines = {
+    part: document.getElementById('linePart'),
+    size: document.getElementById('lineSize'),
+    complexity: document.getElementById('lineComplexity'),
+    metal: document.getElementById('lineMetal'),
+    carClass: document.getElementById('lineClass'),
+    paint: document.getElementById('linePaint'),
+    sound: document.getElementById('lineSound'),
+    armature: document.getElementById('lineArmature')
+  };
+  var armatureToggle = document.getElementById('armatureToggle');
+
+  /* единый механизм для всех групп-переключателей калькулятора */
+  var OPT_GROUPS = [
+    { attr: 'data-size',       key: 'size' },
+    { attr: 'data-complexity', key: 'complexity' },
+    { attr: 'data-metal',      key: 'metal' },
+    { attr: 'data-class',      key: 'carClass' },
+    { attr: 'data-paint',      key: 'paint' },
+    { attr: 'data-sound',      key: 'sound' }
+  ];
 
   function render(){
     document.querySelectorAll('.chip').forEach(function(c){
@@ -1383,22 +1483,27 @@ function initCalc(){
       p.classList.toggle('active', on);
       p.setAttribute('aria-pressed', String(on));
     });
-    document.querySelectorAll('.opt[data-size]').forEach(function(o){
-      var on = o.getAttribute('data-size') === state.size;
-      o.classList.toggle('active', on);
-      o.setAttribute('aria-pressed', String(on));
+    OPT_GROUPS.forEach(function(g){
+      document.querySelectorAll('.opt[' + g.attr + ']').forEach(function(o){
+        var on = o.getAttribute(g.attr) === state[g.key];
+        o.classList.toggle('active', on);
+        o.setAttribute('aria-pressed', String(on));
+      });
     });
-    document.querySelectorAll('.opt[data-metal]').forEach(function(o){
-      var on = o.getAttribute('data-metal') === state.metal;
-      o.classList.toggle('active', on);
-      o.setAttribute('aria-pressed', String(on));
-    });
-    if (linePart) linePart.textContent = PARTS[state.part].label;
-    if (lineSize) lineSize.textContent = SIZES[state.size].label + ' · ×' + SIZES[state.size].kl;
-    if (lineMetal) lineMetal.textContent = METALS[state.metal].label + ' · ×' + METALS[state.metal].kl;
-    if (lineDiscount){
-      lineDiscount.textContent = state.discount ? '−10% применена' : 'нет';
-      lineDiscount.classList.toggle('discount-on', state.discount);
+    if (lines.part) lines.part.textContent = PARTS[state.part].label;
+    if (lines.size) lines.size.textContent = SIZES[state.size].label + ' · ×' + SIZES[state.size].kl;
+    if (lines.complexity) lines.complexity.textContent = COMPLEXITY[state.complexity].short + ' · ×' + COMPLEXITY[state.complexity].kl;
+    if (lines.metal) lines.metal.textContent = METALS[state.metal].label + ' · ×' + METALS[state.metal].kl;
+    if (lines.carClass) lines.carClass.textContent = CARCLASS[state.carClass].label + ' · ×' + CARCLASS[state.carClass].kl;
+    if (lines.paint) lines.paint.textContent = PAINT[state.paint].label + ' · ×' + PAINT[state.paint].kl;
+    if (lines.sound){
+      var sAdd = SOUND[state.sound].add;
+      lines.sound.textContent = sAdd ? '+' + fmt(sAdd) : 'нет';
+      lines.sound.classList.toggle('muted', !sAdd);
+    }
+    if (lines.armature){
+      lines.armature.textContent = state.armature ? '+' + fmt(ARM_PRICE) : 'нет';
+      lines.armature.classList.toggle('muted', !state.armature);
     }
     if (totalEl){
       totalEl.textContent = fmt(calcTotal());
@@ -1419,14 +1524,13 @@ function initCalc(){
       if (e.key === 'Enter' || e.key === ' '){ selectPart(p.getAttribute('data-part')); e.preventDefault(); }
     });
   });
-  document.querySelectorAll('.opt[data-size]').forEach(function(o){
-    o.addEventListener('click', function(){ state.size = o.getAttribute('data-size'); render(); });
+  OPT_GROUPS.forEach(function(g){
+    document.querySelectorAll('.opt[' + g.attr + ']').forEach(function(o){
+      o.addEventListener('click', function(){ state[g.key] = o.getAttribute(g.attr); render(); });
+    });
   });
-  document.querySelectorAll('.opt[data-metal]').forEach(function(o){
-    o.addEventListener('click', function(){ state.metal = o.getAttribute('data-metal'); render(); });
-  });
-  if (toggle){
-    toggle.addEventListener('change', function(){ state.discount = toggle.checked; render(); });
+  if (armatureToggle){
+    armatureToggle.addEventListener('change', function(){ state.armature = armatureToggle.checked; render(); });
   }
 
   var lockBtn = document.getElementById('lockPriceBtn');
@@ -1529,10 +1633,10 @@ function initForm(){
 
   function buildMessage(){
     var c = commentEl ? commentEl.value.trim() : '';
-    return 'Заявка с сайта BEZВМЯТИН (PDR, Стерлитамак)\n'
+    return WA_GREETING + '\n\n'
       + 'Имя: ' + nameEl.value.trim() + '\n'
       + 'Телефон: ' + phoneEl.value.trim()
-      + (c ? '\n' + c : '');
+      + (c ? '\n\n' + c : '');
   }
 
   form.addEventListener('submit', function(e){
