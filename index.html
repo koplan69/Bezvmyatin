@@ -370,8 +370,32 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 .calc-lines-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); column-gap:24px; }
 .calc-line b.muted{ color:var(--muted-2); font-weight:500; }
 
-/* ---------- Галерея работ ---------- */
-.works-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:20px; }
+/* ---------- Галерея работ: компактный альбом-слайдер ---------- */
+.works-album{ max-width:760px; margin:0 auto; }
+.album-viewport{ position:relative; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.album-viewport.dragging{ cursor:grabbing; }
+.album-track{ display:flex; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change:transform; }
+.album-slide{ flex:0 0 100%; min-width:100%; }
+.album-arrow{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+  width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(11,13,16,.55); border:1px solid rgba(255,255,255,.22); color:#fff;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size:26px; line-height:1; padding:0 0 3px;
+  transition: border-color .2s ease, background .2s ease;
+}
+.album-arrow:hover{ border-color: rgba(16,185,129,.65); background: rgba(11,13,16,.78); }
+.album-prev{ left:12px; }
+.album-next{ right:12px; }
+.album-controls{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:16px; }
+.album-dots{ display:flex; align-items:center; gap:8px; }
+.album-dot{ width:8px; height:8px; padding:0; border-radius:999px; background:#39424d; transition: width .25s ease, background .25s ease; }
+.album-dot:hover{ background:#4a5561; }
+.album-dot.active{ width:24px; background: var(--accent); }
+.album-counter{ font-size:12.5px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+.work-title.swap{ animation: titleFade .35s ease; }
+@keyframes titleFade{ 0%{ opacity:.25; } 100%{ opacity:1; } }
 .work-card{ overflow:hidden; padding:0; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .work-card:hover{ transform: translateY(-4px); border-color: rgba(16,185,129,.35); box-shadow: var(--shadow); }
 .work-media{ position:relative; display:block; width:100%; padding:0; overflow:hidden; cursor: zoom-in; }
@@ -571,7 +595,6 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 @media (max-width: 768px){
   .calc-summary{ grid-template-columns: 1fr; gap:22px; }
   .ba-slider{ height: 300px; }
-  .works-grid{ grid-template-columns: 1fr; }
   .footer-grid{ grid-template-columns: 1fr; gap:26px; }
 }
 @media (max-width: 560px){
@@ -586,6 +609,9 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
   .ba-handle{ width:42px; height:42px; }
   .calc-card, .contact-card, .form-card{ padding:20px; }
   .map-actions{ grid-template-columns: 1fr; }
+  .album-arrow{ width:38px; height:38px; font-size:23px; }
+  .album-prev{ left:10px; }
+  .album-next{ right:10px; }
   .float-wa{ right:16px; bottom:16px; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -909,33 +935,44 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
       <h2>Реальные кейсы из бокса на Николаева, 118</h2>
       <p class="section-lead">Каждый кадр — из нашего бокса в Стерлитамаке. Нажмите на фото, чтобы рассмотреть результат крупным планом.</p>
     </div>
-    <div class="works-grid">
-      <figure class="work-card glass reveal">
-        <button class="work-media" type="button" data-full="images/work1.webp"
-                data-caption="BMW X5/X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН"
-                aria-label="Открыть крупно: BMW X5/X6 — восстановление геометрии кузова без окраса">
-          <img class="work-photo" src="images/work1.webp" alt="BMW X5/X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН" loading="lazy">
-          <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
-          <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
-        </button>
-        <figcaption class="work-body">
-          <div class="work-title">BMW X5/X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН</div>
+    <div class="works-album reveal" id="worksAlbum">
+      <div class="work-card glass">
+        <div class="album-viewport" id="albumViewport" aria-roledescription="карусель" aria-label="Альбом работ: 2 фотографии">
+          <div class="album-track" id="albumTrack">
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="1 из 2">
+              <button class="work-media" type="button" data-full="images/work1.webp"
+                      data-caption="BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН"
+                      aria-label="Открыть крупно: BMW X6 — восстановление геометрии кузова без окраса">
+                <img class="work-photo" src="images/work1.webp" alt="BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="2 из 2" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/bmw-x3.jfif"
+                      data-caption="BMW X3 — выправление двери под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: BMW X3 — выправление двери под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/bmw-x3.jfif" alt="BMW X3 — выправление двери под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <button class="album-arrow album-prev" id="albumPrev" type="button" aria-label="Предыдущая работа">&#8249;</button>
+          <button class="album-arrow album-next" id="albumNext" type="button" aria-label="Следующая работа">&#8250;</button>
+        </div>
+        <div class="work-body">
+          <div class="work-title" id="albumTitle">BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН</div>
           <div class="work-meta">Стерлитамак · Николаева, 118 · Нажмите, чтобы увеличить</div>
-        </figcaption>
-      </figure>
-      <figure class="work-card glass reveal" data-delay="120">
-        <button class="work-media" type="button" data-full="images/work2.webp"
-                data-caption="GAC GS8 — выправление капота и крыльев под профессиональным PDR-светом"
-                aria-label="Открыть крупно: GAC GS8 — выправление капота и крыльев под PDR-светом">
-          <img class="work-photo" src="images/work2.webp" alt="GAC GS8 — выправление капота и крыльев под профессиональным PDR-светом" loading="lazy">
-          <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
-          <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
-        </button>
-        <figcaption class="work-body">
-          <div class="work-title">GAC GS8 — выправление капота и крыльев под профессиональным PDR-светом</div>
-          <div class="work-meta">Стерлитамак · Николаева, 118 · Нажмите, чтобы увеличить</div>
-        </figcaption>
-      </figure>
+        </div>
+      </div>
+      <div class="album-controls">
+        <div class="album-dots" id="albumDots" role="group" aria-label="Навигация по альбому">
+          <button class="album-dot active" type="button" aria-label="Показать фото 1: BMW X6" aria-current="true"></button>
+          <button class="album-dot" type="button" aria-label="Показать фото 2: BMW X3" aria-current="false"></button>
+        </div>
+        <div class="album-counter" id="albumCounter">1 / 2</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1596,6 +1633,110 @@ function initWorks(){
   });
 }
 
+/* ---------- Модуль: альбом работ (карусель со свайпом) ---------- */
+function initAlbum(){
+  var root = document.getElementById('worksAlbum');
+  var viewport = document.getElementById('albumViewport');
+  var track = document.getElementById('albumTrack');
+  var titleEl = document.getElementById('albumTitle');
+  var counterEl = document.getElementById('albumCounter');
+  var dotsWrap = document.getElementById('albumDots');
+  var prevBtn = document.getElementById('albumPrev');
+  var nextBtn = document.getElementById('albumNext');
+  if (!root || !viewport || !track) return;
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.album-slide'));
+  var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.querySelectorAll('.album-dot')) : [];
+  var N = slides.length;
+  if (!N) return;
+  var titles = slides.map(function(s){
+    var b = s.querySelector('.work-media');
+    return b ? b.getAttribute('data-caption') : '';
+  });
+  var index = 0, startX = 0, dx = 0, dragging = false, justSwiped = false;
+
+  function apply(animate){
+    var w = viewport.clientWidth;
+    track.style.transition = animate === false ? 'none' : '';
+    track.style.transform = 'translateX(' + (-index * w + dx) + 'px)';
+  }
+  function updateUI(){
+    if (titleEl && titles[index] && titleEl.textContent !== titles[index]){
+      titleEl.textContent = titles[index];
+      titleEl.classList.remove('swap');
+      void titleEl.offsetWidth;
+      titleEl.classList.add('swap');
+    }
+    if (counterEl) counterEl.textContent = (index + 1) + ' / ' + N;
+    dots.forEach(function(d, i){
+      d.classList.toggle('active', i === index);
+      d.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    slides.forEach(function(s, i){
+      var active = i === index;
+      s.setAttribute('aria-hidden', String(!active));
+      var b = s.querySelector('.work-media');
+      if (b) b.tabIndex = active ? 0 : -1;
+    });
+  }
+  function goTo(i, animate){
+    index = ((i % N) + N) % N; /* листаем по кругу */
+    dx = 0;
+    apply(animate);
+    updateUI();
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(index - 1, true); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(index + 1, true); });
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ goTo(i, true); }); });
+
+  /* свайп пальцем и перетаскивание мышью */
+  viewport.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.album-arrow')) return; /* стрелки — обычный клик */
+    dragging = true; justSwiped = false;
+    startX = e.clientX; dx = 0;
+    viewport.classList.add('dragging');
+    /* захват на кнопке слайда, чтобы обычный клик по-прежнему открывал лайтбокс */
+    var capTarget = e.target.closest('.work-media') || viewport;
+    try{ capTarget.setPointerCapture(e.pointerId); }catch(err){}
+    apply(false);
+  });
+  viewport.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 10) justSwiped = true;
+    apply(false);
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('dragging');
+    var w = viewport.clientWidth;
+    var threshold = Math.max(40, w * 0.12);
+    var target = index;
+    if (dx <= -threshold) target = index + 1;
+    else if (dx >= threshold) target = index - 1;
+    goTo(target, true);
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){
+    viewport.addEventListener(t, endDrag);
+  });
+  /* после свайпа не открываем лайтбокс случайным кликом */
+  viewport.addEventListener('click', function(e){
+    if (justSwiped){
+      e.stopPropagation();
+      e.preventDefault();
+      justSwiped = false;
+    }
+  }, true);
+
+  root.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ goTo(index - 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowRight'){ goTo(index + 1, true); e.preventDefault(); }
+  });
+  window.addEventListener('resize', function(){ apply(false); });
+
+  goTo(0, false);
+}
+
 /* ---------- Модуль: FAQ-аккордеон ---------- */
 function initFaq(){
   var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
@@ -1693,7 +1834,7 @@ function initForm(){
 }
 
 /* ---------- Запуск модулей с защитой от cascade-ошибок ---------- */
-[initMisc, initReveal, initHeader, initSlider, initCalc, initWorks, initFaq, initForm].forEach(function(fn){
+[initMisc, initReveal, initHeader, initSlider, initCalc, initWorks, initAlbum, initFaq, initForm].forEach(function(fn){
   try{ fn(); }catch(err){ if (window.console) console.error('BEZВМЯТИН module error:', err); }
 });
 })();
