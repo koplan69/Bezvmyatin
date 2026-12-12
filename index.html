@@ -388,8 +388,8 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 .album-arrow:hover{ border-color: rgba(16,185,129,.65); background: rgba(11,13,16,.78); }
 .album-prev{ left:12px; }
 .album-next{ right:12px; }
-.album-controls{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:16px; }
-.album-dots{ display:flex; align-items:center; gap:8px; }
+.album-controls{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; margin-top:16px; }
+.album-dots{ display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:8px; }
 .album-dot{ width:8px; height:8px; padding:0; border-radius:999px; background:#39424d; transition: width .25s ease, background .25s ease; }
 .album-dot:hover{ background:#4a5561; }
 .album-dot.active{ width:24px; background: var(--accent); }
@@ -399,7 +399,7 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
 .work-card{ overflow:hidden; padding:0; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .work-card:hover{ transform: translateY(-4px); border-color: rgba(16,185,129,.35); box-shadow: var(--shadow); }
 .work-media{ position:relative; display:block; width:100%; padding:0; overflow:hidden; cursor: zoom-in; }
-.work-photo{ height: 300px; width: 100%; object-fit: cover; transition: transform .6s ease; }
+.work-photo{ height: 300px; width: 100%; object-fit: cover; background: var(--card-2); transition: transform .6s ease; }
 .work-media:hover .work-photo{ transform: scale(1.045); }
 .work-tag{
   position:absolute; top:14px; left:14px;
@@ -612,6 +612,8 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
   .album-arrow{ width:38px; height:38px; font-size:23px; }
   .album-prev{ left:10px; }
   .album-next{ right:10px; }
+  .album-controls{ gap:12px; }
+  .album-dots{ gap:6px; }
   .float-wa{ right:16px; bottom:16px; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -937,18 +939,20 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
     </div>
     <div class="works-album reveal" id="worksAlbum">
       <div class="work-card glass">
-        <div class="album-viewport" id="albumViewport" aria-roledescription="карусель" aria-label="Альбом работ: 2 фотографии">
+        <div class="album-viewport" id="albumViewport" aria-roledescription="карусель" aria-label="Альбом работ">
           <div class="album-track" id="albumTrack">
-            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="1 из 2">
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="1 из 10">
               <button class="work-media" type="button" data-full="images/work1.webp"
                       data-caption="BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН"
                       aria-label="Открыть крупно: BMW X6 — восстановление геометрии кузова без окраса">
-                <img class="work-photo" src="images/work1.webp" alt="BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН" loading="lazy" draggable="false">
+                <img class="work-photo" src="images/work1.webp" alt="BMW X6 — восстановление геометрии кузова без окраса у бокса BEZВМЯТИН" draggable="false">
                 <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
                 <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
               </button>
             </div>
-            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="2 из 2" aria-hidden="true">
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="2 из 10" aria-hidden="true">
               <button class="work-media" type="button" data-full="images/bmw-x3.jfif"
                       data-caption="BMW X3 — выправление двери под профессиональным PDR-светом"
                       aria-label="Открыть крупно: BMW X3 — выправление двери под PDR-светом" tabindex="-1">
@@ -957,6 +961,87 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
                 <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
               </button>
             </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="3 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work2.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 3 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work2.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="4 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work3.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 4 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work3.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="5 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work4.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 5 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work4.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="6 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work5.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 6 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work5.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="7 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work6.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 7 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work6.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="8 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work7.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 8 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work7.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="9 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work8.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 9 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work8.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
+            <div class="album-slide" role="group" aria-roledescription="слайд" aria-label="10 из 10" aria-hidden="true">
+              <button class="work-media" type="button" data-full="images/work9.jpg"
+                      data-caption="Удаление вмятин без покраски под профессиональным PDR-светом"
+                      aria-label="Открыть крупно: фото 10 — удаление вмятин без покраски под PDR-светом" tabindex="-1">
+                <img class="work-photo" src="images/work9.jpg" alt="Удаление вмятин без покраски под профессиональным PDR-светом" loading="lazy" draggable="false">
+                <span class="work-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDR · без окраса</span>
+                <span class="work-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg></span>
+              </button>
+            </div>
+
           </div>
           <button class="album-arrow album-prev" id="albumPrev" type="button" aria-label="Предыдущая работа">&#8249;</button>
           <button class="album-arrow album-next" id="albumNext" type="button" aria-label="Следующая работа">&#8250;</button>
@@ -967,11 +1052,9 @@ h1{ font-size: clamp(2rem, 4.4vw, 3.25rem); line-height:1.1; letter-spacing:-.02
         </div>
       </div>
       <div class="album-controls">
-        <div class="album-dots" id="albumDots" role="group" aria-label="Навигация по альбому">
-          <button class="album-dot active" type="button" aria-label="Показать фото 1: BMW X6" aria-current="true"></button>
-          <button class="album-dot" type="button" aria-label="Показать фото 2: BMW X3" aria-current="false"></button>
-        </div>
-        <div class="album-counter" id="albumCounter">1 / 2</div>
+        <!-- точки строятся скриптом по числу слайдов -->
+        <div class="album-dots" id="albumDots" role="group" aria-label="Навигация по альбому"></div>
+        <div class="album-counter" id="albumCounter">1 / 10</div>
       </div>
     </div>
   </div>
@@ -1644,20 +1727,33 @@ function initAlbum(){
   var prevBtn = document.getElementById('albumPrev');
   var nextBtn = document.getElementById('albumNext');
   if (!root || !viewport || !track) return;
+
   var slides = Array.prototype.slice.call(track.querySelectorAll('.album-slide'));
-  var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.querySelectorAll('.album-dot')) : [];
-  var N = slides.length;
+  var N = slides.length; /* всё считаем от реального числа слайдов */
   if (!N) return;
+
   var titles = slides.map(function(s){
     var b = s.querySelector('.work-media');
     return b ? b.getAttribute('data-caption') : '';
   });
+  var dots = [];
   var index = 0, startX = 0, dx = 0, dragging = false, justSwiped = false;
+
+  viewport.setAttribute('aria-label', 'Альбом работ: ' + N + ' фотографий');
+  slides.forEach(function(s, i){ s.setAttribute('aria-label', (i + 1) + ' из ' + N); });
 
   function apply(animate){
     var w = viewport.clientWidth;
     track.style.transition = animate === false ? 'none' : '';
     track.style.transform = 'translateX(' + (-index * w + dx) + 'px)';
+  }
+  /* подгружаем соседние кадры заранее, чтобы свайп был без пустого места */
+  function warm(i){
+    [i - 1, i + 1].forEach(function(k){
+      if (k < 0 || k >= N) return;
+      var im = slides[k].querySelector('img');
+      if (im && im.getAttribute('loading') === 'lazy') im.setAttribute('loading', 'eager');
+    });
   }
   function updateUI(){
     if (titleEl && titles[index] && titleEl.textContent !== titles[index]){
@@ -1683,10 +1779,25 @@ function initAlbum(){
     dx = 0;
     apply(animate);
     updateUI();
+    warm(index);
   }
+
+  /* точки-индикаторы строим по числу слайдов */
+  if (dotsWrap){
+    dotsWrap.innerHTML = '';
+    slides.forEach(function(s, i){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'album-dot';
+      d.setAttribute('aria-label', 'Показать фото ' + (i + 1) + ' из ' + N);
+      d.addEventListener('click', function(){ goTo(i, true); });
+      dotsWrap.appendChild(d);
+      dots.push(d);
+    });
+  }
+
   if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(index - 1, true); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(index + 1, true); });
-  dots.forEach(function(d, i){ d.addEventListener('click', function(){ goTo(i, true); }); });
 
   /* свайп пальцем и перетаскивание мышью */
   viewport.addEventListener('pointerdown', function(e){
